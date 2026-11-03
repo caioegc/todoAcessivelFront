@@ -1,16 +1,66 @@
 :root {
   font-family: 'Segoe UI', Arial, sans-serif;
   color: #24372f;
-  background: #f4f5ef;
+  background: var(--surface-canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale, 1));
   line-height: 1.5;
   color-scheme: light;
+  --surface-canvas: #f8f9f6;
+  --surface-card: #ffffff;
+  --surface-soft: #f1f0e8;
+  --surface-selected: #e7f0e9;
+  --text-primary: #1e2923;
+  --text-secondary: #5e7065;
+  --text-muted: #5f7166;
+  --border-color: #e1e7e1;
+  --brand-color: #4d8063;
+  --brand-hover: #3d6e53;
+  --focus-color: #984719;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-canvas: #151c18;
+  --surface-card: #202a24;
+  --surface-soft: #2c332d;
+  --surface-selected: #263c2e;
+  --text-primary: #f0f4f0;
+  --text-secondary: #d0dbd3;
+  --text-muted: #b0beb5;
+  --border-color: #46534a;
+  --brand-color: #83bd96;
+  --brand-hover: #a2d3b1;
+  --focus-color: #ffd27a;
+}
+
+:root[data-contrast="high"] {
+  --text-primary: #101712;
+  --text-secondary: #25392c;
+  --text-muted: #3d5144;
+  --border-color: #53645a;
+  --focus-color: #9d3500;
+}
+
+:root[data-theme="dark"][data-contrast="high"] {
+  --surface-canvas: #000000;
+  --surface-card: #090d0a;
+  --surface-soft: #141a16;
+  --surface-selected: #1c3323;
+  --text-primary: #ffffff;
+  --text-secondary: #f0fff3;
+  --text-muted: #e0efe4;
+  --border-color: #b8c9bd;
+  --brand-color: #9de1b0;
+  --brand-hover: #c4f2ce;
+  --focus-color: #ffdf70;
+}
+
+:root[data-contrast="high"] body { font-weight: 500; }
 
 * { box-sizing: border-box; }
 
@@ -20,12 +70,28 @@ body {
   margin: 0;
 }
 
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 
-:focus-visible {
-  outline: 3px solid #ad602e;
-  outline-offset: 3px;
+:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+
+.task-form :is(input, textarea, select):focus {
+  border-color: var(--focus-color);
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
 }
 
+h1, h2, h3, p { margin-top: 0; }
+
 ::selection { color: #fff; background: #315b47; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
