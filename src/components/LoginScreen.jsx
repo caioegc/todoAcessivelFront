@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function CheckIcon({ className = '' }) {
   return (
@@ -12,10 +12,17 @@ export function LoginScreen({ onLogin }) {
   const [mode, setMode] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const headingRef = useRef(null)
+  const previousMode = useRef(mode)
 
   const isLogin = mode === 'login'
   const isRecovery = mode === 'recovery'
   const heading = isLogin ? 'Entrar na sua conta' : isRecovery ? 'Recuperar senha' : 'Criar sua conta'
+
+  useEffect(() => {
+    if (previousMode.current !== mode) headingRef.current?.focus()
+    previousMode.current = mode
+  }, [mode])
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -43,6 +50,7 @@ export function LoginScreen({ onLogin }) {
 
   return (
     <main className="auth-page">
+      <a className="skip-link" href="#auth-heading">Pular para o formulário de acesso</a>
       <section className="brand-panel" aria-label="Task Acessível">
         <a className="brand" href="#inicio" aria-label="Task Acessível, início">
           <span className="brand-mark"><CheckIcon /></span>
@@ -64,7 +72,7 @@ export function LoginScreen({ onLogin }) {
       <section className="form-panel" aria-labelledby="auth-heading">
         <div className="auth-card">
           <p className="eyebrow auth-eyebrow">{isLogin ? 'BEM-VINDA DE VOLTA' : isRecovery ? 'ACESSO À SUA CONTA' : 'COMECE POR AQUI'}</p>
-          <h2 id="auth-heading">{heading}</h2>
+          <h2 ref={headingRef} id="auth-heading" tabIndex="-1">{heading}</h2>
           <p className="auth-subtitle">{isLogin ? 'Continue organizando seus próximos passos.' : isRecovery ? 'Vamos ajudar você a voltar para sua conta.' : 'Organize seus próximos passos com leveza.'}</p>
 
           <form className="auth-form" onSubmit={handleSubmit}>

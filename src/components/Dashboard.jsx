@@ -10,13 +10,25 @@ const filters = [
 ]
 
 function PreferencesMenu({ preferences, onChange }) {
+  const detailsRef = useRef(null)
+  const summaryRef = useRef(null)
+
   function update(key, value) {
     onChange({ ...preferences, [key]: value })
   }
 
   return (
-    <details className="preferences-menu">
-      <summary aria-label="Abrir preferências de acessibilidade">
+    <details
+      ref={detailsRef}
+      className="preferences-menu"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && detailsRef.current?.open) {
+          detailsRef.current.open = false
+          summaryRef.current?.focus()
+        }
+      }}
+    >
+      <summary ref={summaryRef} aria-label="Abrir preferências de acessibilidade">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
         <span>Acessibilidade</span>
       </summary>
@@ -30,11 +42,14 @@ function PreferencesMenu({ preferences, onChange }) {
           </div>
         </fieldset>
         <div className="preference-control">
-          <label htmlFor="text-size">Tamanho do texto</label>
+          <label htmlFor="text-size">Zoom do texto</label>
           <select id="text-size" value={preferences.textSize} onChange={(event) => update('textSize', event.target.value)}>
             <option value="100">Padrão (100%)</option>
             <option value="115">Maior (115%)</option>
             <option value="130">Bem maior (130%)</option>
+            <option value="150">Ampliado (150%)</option>
+            <option value="175">Muito ampliado (175%)</option>
+            <option value="200">Máximo (200%)</option>
           </select>
         </div>
         <label className="preference-toggle"><input type="checkbox" checked={preferences.highContrast} onChange={(event) => update('highContrast', event.target.checked)} /><span>Alto contraste</span></label>
@@ -139,7 +154,7 @@ export function Dashboard({ tasks, onAddTask, onUpdateTask, onToggleTask, onRemo
 
           <section className="accessibility-tip" aria-labelledby="tip-heading">
             <h2 id="tip-heading"><span aria-hidden="true">✦</span> Dica de acessibilidade</h2>
-            <p>Use a tecla Tab para navegar pelos controles e Enter ou Espaço para acioná-los.</p>
+            <p>Use Tab/Shift+Tab para avançar ou voltar. Em Claro/Escuro, use as setas; Enter ou Espaço ativa controles.</p>
           </section>
         </aside>
 
@@ -179,7 +194,7 @@ export function Dashboard({ tasks, onAddTask, onUpdateTask, onToggleTask, onRemo
 
           <p className="storage-note">Sua lista fica salva neste navegador.</p>
           <p className="visually-hidden" role="status" aria-live="polite">{announcement}</p>
-          <p className="keyboard-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke="currentColor" strokeWidth="1.6"/><path d="M7 9h1m3 0h1m3 0h1M7 13h1m3 0h1m3 0h1M7 16h1m3 0h1m3 0h1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg><span>Dica: pressione <kbd>Tab</kbd> para navegar e <kbd>Enter</kbd> ou <kbd>Espaço</kbd> para selecionar.</span></p>
+          <p className="keyboard-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke="currentColor" strokeWidth="1.6"/><path d="M7 9h1m3 0h1m3 0h1M7 13h1m3 0h1m3 0h1M7 16h1m3 0h1m3 0h1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg><span><kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> avança ou volta; nos temas, use as setas; <kbd>Enter</kbd>/<kbd>Espaço</kbd> ativa.</span></p>
         </section>
       </main>
     </div>
